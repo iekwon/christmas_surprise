@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071522">
+<title>A Little Christmas Secret</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap');
+:root{--night:#071522;--navy:#0b2030;--ice:#c9e8f2;--pale:#edf8fa;--silver:#9dbdca;--gold:#d9bd83;--muted:#a8c0ca;--panel:rgba(13,35,49,.76);--line:rgba(211,239,246,.25)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--pale);font-family:Inter,Arial,sans-serif;background:radial-gradient(ellipse at 50% 12%,#23485b 0%,#102b3d 35%,#071522 78%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(120deg,rgba(190,228,239,.045),transparent 35%,rgba(205,231,239,.04)),radial-gradient(circle at 12% 22%,rgba(167,221,239,.13),transparent 18%),radial-gradient(circle at 88% 40%,rgba(194,223,232,.10),transparent 20%)}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}.flake{position:absolute;top:-20px;color:#e9faff;opacity:.65;text-shadow:0 0 10px #b9e7f4;animation:fall linear infinite}@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(240deg)}}
+.lights{position:fixed;top:0;left:0;right:0;height:95px;pointer-events:none;z-index:2;opacity:.8;background:radial-gradient(circle at 5% 25%,#d8f5ff 0 2px,transparent 5px),radial-gradient(circle at 18% 48%,#f3e3b7 0 2px,transparent 6px),radial-gradient(circle at 34% 22%,#c7eefa 0 2px,transparent 6px),radial-gradient(circle at 52% 42%,#e8f7ff 0 2px,transparent 6px),radial-gradient(circle at 72% 20%,#f2dfb1 0 2px,transparent 6px),radial-gradient(circle at 91% 45%,#d7f4ff 0 2px,transparent 6px);filter:drop-shadow(0 0 8px #bcecff);animation:twinkle 3.8s ease-in-out infinite alternate}@keyframes twinkle{from{opacity:.35;transform:translateY(0)}to{opacity:1;transform:translateY(4px)}}
+header{position:relative;z-index:3;text-align:center;padding:34px 16px 10px}.eyebrow{font-size:.68rem;letter-spacing:.32em;text-transform:uppercase;color:#b9d5df}.brand{font:clamp(2.5rem,8vw,5rem) 'Great Vibes',cursive;color:#f1e5c9;text-shadow:0 0 25px #a9d9e9;margin:8px 0 0}.subtitle{font:clamp(1rem,3vw,1.3rem) 'Cormorant Garamond',serif;color:#d5eaf0;letter-spacing:.06em;margin:0}
+main{position:relative;z-index:3;width:min(1100px,94vw);margin:18px auto 70px}.screen{display:none;animation:appear .8s ease both}.screen.active{display:block}@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.section-heading{text-align:center;margin:16px auto 25px}.section-heading h2{font:600 clamp(2rem,5vw,3.2rem) 'Cormorant Garamond',serif;margin:0;color:#f3ead8}.section-heading p{color:var(--muted);font:1.05rem 'Cormorant Garamond',serif;margin:6px 0}
+/* The artwork itself forms the three doorways; invisible hit areas keep each door independently interactive. */
+.door-stage{position:relative;width:min(100%,1000px);margin:0 auto;aspect-ratio:1536/890;isolation:isolate}
+.door-stage>img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 24px rgba(0,0,0,.28));user-select:none;-webkit-user-drag:none}
+.door-hit{position:absolute;top:5%;height:91%;width:33.333%;border:0;border-radius:48% 48% 10px 10px / 22% 22% 5px 5px;background:transparent;cursor:pointer;transition:background .25s,filter .25s;touch-action:manipulation}
+.door-hit:nth-child(1){left:0}.door-hit:nth-child(2){left:33.333%}.door-hit:nth-child(3){left:66.666%}
+.door-hit:hover{background:radial-gradient(ellipse at 50% 48%,rgba(190,232,246,.10),transparent 68%);filter:brightness(1.08)}
+.door-hit:focus-visible{outline:2px solid rgba(236,220,178,.9);outline-offset:-9px;box-shadow:0 0 24px rgba(209,232,242,.24)}
+.door-hit:disabled{cursor:default;opacity:.72}
+.door-captions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:900px;margin:2px auto 0;text-align:center}
+.door-caption{min-width:0;padding:8px 4px 10px;border-top:1px solid rgba(211,239,246,.18)}
+.door-name{display:block;margin:0 0 4px;font:600 clamp(1rem,2.4vw,1.25rem) 'Cormorant Garamond',serif;color:#f3e8d3}.door-state{font-size:.68rem;letter-spacing:.12em;color:#bdd7df}
+.door-caption.unlocked .door-name{color:#f1d9a2;text-shadow:0 0 14px rgba(230,204,145,.28)}
+.status-row{display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;margin:22px auto}.pill{border:1px solid var(--line);border-radius:30px;padding:9px 15px;background:rgba(8,26,39,.65);font-size:.82rem;color:#d5e8ed}.hearts{color:#f0c9cf;letter-spacing:.16em}.key-tray{display:flex;justify-content:center;gap:14px;margin:16px auto}.key-slot{width:55px;height:55px;border:1px dashed rgba(223,239,240,.4);border-radius:50%;display:grid;place-items:center;color:#7395a3;font-size:1.45rem}.key-slot.filled{color:#e5d09e;border-style:solid;background:rgba(217,189,131,.1);text-shadow:0 0 12px #e3cb90}
+button{font:inherit}.action{border:1px solid rgba(228,211,171,.75);border-radius:30px;padding:13px 22px;color:#f5ead2;background:linear-gradient(135deg,rgba(123,113,86,.45),rgba(31,63,78,.85));cursor:pointer;min-height:48px;transition:.25s;box-shadow:0 6px 20px rgba(0,0,0,.18)}.action:hover{transform:translateY(-2px);background:linear-gradient(135deg,rgba(157,137,93,.6),rgba(42,84,101,.9))}.action:disabled{opacity:.4;cursor:not-allowed;transform:none}.action.secondary{border-color:var(--line);background:rgba(10,29,42,.7)}.action.small{padding:9px 15px;min-height:40px;font-size:.82rem}
+.center{text-align:center}.hint{color:#a9c4cd;font:1rem 'Cormorant Garamond',serif}.modal-backdrop{position:fixed;inset:0;background:rgba(1,9,15,.78);backdrop-filter:blur(9px);z-index:50;display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.show{display:flex}.modal{width:min(480px,100%);padding:28px 23px;border:1px solid rgba(220,238,239,.35);border-radius:20px;background:linear-gradient(145deg,#183849,#0a1c2a);box-shadow:0 25px 80px #0008;text-align:center}.modal h3{font:600 2rem 'Cormorant Garamond',serif;color:#f1e5cf;margin:0 0 8px}.modal p{color:#c1d6dc;line-height:1.6}.modal input{width:100%;margin:12px 0;padding:14px;border:1px solid #7695a0;border-radius:12px;background:#071723;color:white;font-size:1rem;outline:none}.modal input:focus{border-color:#e4d0a5;box-shadow:0 0 0 3px #e4d0a522}.modal-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.vault{width:min(620px,95%);margin:25px auto;padding:24px 18px 30px;border:2px solid rgba(210,235,239,.55);border-radius:48% 48% 18px 18px/19% 19% 18px 18px;background:radial-gradient(ellipse at 50% 25%,rgba(198,232,239,.18),transparent 45%),linear-gradient(120deg,#27495a,#102a3a 48%,#071a29);box-shadow:inset 0 0 35px #b9e0eb22,0 25px 60px #0007;text-align:center;position:relative}.vault-inner{border:1px solid rgba(219,239,241,.35);border-radius:48% 48% 12px 12px/19% 19% 12px 12px;padding:45px 15px 30px}.vault h2{font:600 clamp(2rem,6vw,3rem) 'Cormorant Garamond',serif;color:#efe3c8;margin:0}.vault p{color:#c3d9df}.keyholes{display:flex;justify-content:center;gap:clamp(14px,5vw,42px);margin:28px 0}.keyhole{width:58px;height:75px;border:1px solid #b6cbd0;border-radius:50% 50% 8px 8px;background:radial-gradient(circle at 50% 28%,#071522 0 8px,transparent 9px),linear-gradient(#7d9ca6,#1a394a);display:grid;place-items:center;color:#e6d2a2;font-size:1.4rem}.keyhole.filled{box-shadow:0 0 22px #e7d6a3;background:linear-gradient(#c6b17e,#244658)}
+.tree-layout{display:grid;grid-template-columns:minmax(240px,1fr) minmax(250px,.8fr);gap:25px;align-items:center;max-width:900px;margin:auto}.tree-scene{min-height:490px;position:relative;display:flex;align-items:center;justify-content:center}.tree{position:relative;width:290px;height:420px;filter:drop-shadow(0 12px 22px #0008)}.tree-layer{position:absolute;left:50%;transform:translateX(-50%);width:0;height:0;border-left:var(--w) solid transparent;border-right:var(--w) solid transparent;border-bottom:var(--h) solid #17483e;filter:drop-shadow(0 3px 2px #071b20)}.tree-layer.one{top:20px;--w:75px;--h:130px}.tree-layer.two{top:100px;--w:112px;--h:155px;border-bottom-color:#1b594b}.tree-layer.three{top:195px;--w:145px;--h:170px;border-bottom-color:#17493e}.trunk{position:absolute;bottom:0;left:calc(50% - 20px);width:40px;height:65px;background:linear-gradient(90deg,#442e24,#876044,#3d2a22)}.tree-star{position:absolute;top:-7px;left:50%;transform:translateX(-50%);font-size:2.6rem;color:#f2dba1;text-shadow:0 0 20px #fff0ad;cursor:pointer;z-index:4;animation:pulse 2s infinite}.ornament{position:absolute;z-index:3;width:29px;height:29px;border-radius:50%;border:1px solid #f5e7c1;background:radial-gradient(circle at 30% 25%,#fff,#d6b66f 28%,#805e37 75%);box-shadow:0 0 13px #e6d49a88;cursor:pointer;display:grid;place-items:center;color:#fff;font-size:.65rem;transition:.25s}.ornament:hover{transform:scale(1.18)}.ornament.read{background:radial-gradient(circle at 30% 25%,#fff,#a9e2ee 35%,#3e8292);box-shadow:0 0 17px #bceeff}.tree-caption{position:absolute;bottom:0;left:0;right:0;text-align:center;color:#c4d9dd;font:1rem 'Cormorant Garamond',serif}
+.memory-list{display:grid;gap:9px;max-height:430px;overflow:auto;padding:4px}.memory-item{display:flex;align-items:center;gap:12px;text-align:left;padding:12px;border:1px solid var(--line);border-radius:13px;background:rgba(8,27,39,.6);color:#e6edf0;cursor:pointer}.memory-item .dot{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:#b99b63;color:#102331}.memory-item.read .dot{background:#8cc7d6}.memory-item span:last-child{font:1rem 'Cormorant Garamond',serif}
+.memory-card{width:min(620px,96%);margin:20px auto;padding:clamp(20px,5vw,38px);color:#35424a;background:linear-gradient(135deg,#f1e8d6,#d9cfbc);border:7px double #9d895f;box-shadow:0 20px 55px #0008;position:relative}.memory-card:before{content:"";position:absolute;inset:8px;border:1px solid #b5a47f;pointer-events:none}.memory-card h2{font:600 2.3rem 'Cormorant Garamond',serif;text-align:center;margin:0;color:#4b4c43}.memory-card .category{text-align:center;text-transform:uppercase;letter-spacing:.2em;font-size:.65rem;color:#88774e;margin:5px 0 18px}.photo-placeholder{width:min(280px,90%);aspect-ratio:4/3;margin:0 auto 18px;border:9px solid #faf7ed;box-shadow:0 5px 15px #453a2b33;background:linear-gradient(135deg,#c5d6d5,#e9e2d0);display:grid;place-items:center;text-align:center;color:#61737a;font:1.1rem 'Cormorant Garamond',serif;padding:18px}.memory-story{font:1.15rem/1.65 'Cormorant Garamond',serif;white-space:pre-line;color:#41443e}.audio-box{margin:18px auto 5px;text-align:center}.audio-box audio{width:100%;max-width:360px;height:38px}.finale{max-width:680px;margin:20px auto;text-align:center}.finale-star{font-size:6rem;color:#f0d99e;text-shadow:0 0 20px #fff1bd,0 0 55px #a7e9f8;animation:pulse 2.2s infinite;cursor:pointer}.finale-letter{margin:15px auto;padding:clamp(22px,5vw,42px);background:linear-gradient(135deg,#f4ead7,#dcd0b8);color:#41443e;border:8px double #a18c5c;box-shadow:0 20px 55px #0008;text-align:left;font:1.15rem/1.7 'Cormorant Garamond',serif}.finale-letter h2{text-align:center;font-size:2.3rem;margin:0 0 15px}.finale-letter p{white-space:pre-line}.footnote{text-align:center;color:#7f9ca7;font-size:.72rem;margin:38px 0 0}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#e9e1ce;color:#263b45;padding:11px 18px;border-radius:30px;z-index:70;transition:.3s;font-size:.85rem;box-shadow:0 8px 25px #0005}.toast.show{opacity:1;transform:translate(-50%,0)}
+@keyframes pulse{50%{filter:brightness(1.35);text-shadow:0 0 32px #fff3b8,0 0 70px #a7e9f8}}
+@media(max-width:700px){header{padding-top:27px}.door-stage{width:100%;margin-top:8px}.door-hit{top:5%;height:91%}.door-captions{gap:5px}.door-name{font-size:.98rem}.door-state{font-size:.56rem;letter-spacing:.06em}.tree-layout{grid-template-columns:1fr;gap:8px}.tree-scene{min-height:445px}.tree{transform:scale(.92)}.memory-list{max-height:300px}.status-row{gap:8px}.pill{font-size:.75rem;padding:8px 11px}}
+@media(max-width:390px){.door-name{font-size:.88rem}.door-state{font-size:.52rem}.tree{transform:scale(.83)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="snow" aria-hidden="true"></div><div class="lights" aria-hidden="true"></div>
+<header><div class="eyebrow">A little winter wonder</div><h1 class="brand">A Christmas Secret</h1><p class="subtitle">Some memories are worth finding twice.</p></header>
+<main>
+<section id="thresholds" class="screen active">
+ <div class="section-heading"><h2>The Three Thresholds</h2><p>Three doors. Three memories. One little secret.</p></div>
+ <div class="door-stage" id="doorStage"><img src="assets/doors/three-doors-scene.png" alt="Three ornate Christmas doors: a blue snowflake door, a green Christmas tree door, and a red reindeer door"><div id="doorGrid" aria-label="Choose one of the three doors"></div></div><div class="door-captions" id="doorCaptions"></div>
+ <div class="status-row"><div class="pill">Hearts remaining: <span id="heartCount" class="hearts">♥ ♥</span></div><div class="pill">Keys found: <span id="keyCount">0 / 3</span></div></div>
+ <div class="key-tray" id="keyTray"><div class="key-slot">♧</div><div class="key-slot">♧</div><div class="key-slot">♧</div></div>
+ <div class="center"><p class="hint">Every answer brings you a little closer.</p><button class="action" id="goVault" hidden>Visit the Christmas Vault</button></div>
+</section>
+<section id="vaultScreen" class="screen">
+ <div class="section-heading"><h2>The Christmas Vault</h2><p>The three keys have been waiting for you.</p></div>
+ <div class="vault"><div class="vault-inner"><h2>The Winter Keepsake</h2><p>Three keys to open one special memory.</p><div class="keyholes" id="vaultHoles"><div class="keyhole">✧</div><div class="keyhole">✧</div><div class="keyhole">✧</div></div><p id="vaultMessage">When the day arrives, the seal can be broken.</p><button class="action" id="unlockVault" disabled>Insert 3 Keys &amp; Break the Seal</button></div></div>
+ <div class="center"><button class="action secondary small" id="backDoors">← Back to the doors</button><p class="hint" id="dateHint"></p></div>
+</section>
+<section id="treeScreen" class="screen">
+ <div class="section-heading"><h2>The Christmas Memory Tree</h2><p>Each ornament holds a little piece of a story.</p></div>
+ <div class="center" style="margin-bottom:18px"><button class="action small" id="treeView">Tree view</button> <button class="action secondary small" id="listView">List view</button></div>
+ <div class="tree-layout"><div id="treePane" class="tree-scene"><div class="tree" id="tree"><div class="tree-star" id="topper" title="The final star">★</div><div class="tree-layer one"></div><div class="tree-layer two"></div><div class="tree-layer three"></div><div class="trunk"></div></div><div class="tree-caption" id="treeCaption">Choose an ornament to open a memory.</div></div><div id="listPane" class="memory-list" hidden></div></div>
+ <div class="center" style="margin-top:22px"><p class="hint"><span id="readCount">0</span> of 12 memories discovered</p><button class="action" id="finaleButton" hidden>Open the final star</button></div>
+</section>
+<section id="memoryScreen" class="screen">
+ <div class="memory-card"><div class="category" id="memoryCategory">A little memory</div><h2 id="memoryTitle">Memory 01</h2><div class="photo-placeholder" id="memoryPhoto">Your photograph will go here<br><small>images/memory-01.jpg</small></div><div class="memory-story" id="memoryStory">[Add your memory here later. This placeholder can be replaced with your own story.]</div><div class="audio-box"><p style="font:1rem 'Cormorant Garamond',serif">A song to go with this memory</p><audio id="memoryAudio" controls preload="none"></audio><small id="audioHint" style="display:block;color:#777">Add an MP3 in the audio folder and set its path in the memories section of this file.</small></div></div>
+ <div class="center"><button class="action" id="backTree">← Back to the tree</button></div>
+</section>
+<section id="finaleScreen" class="screen">
+ <div class="section-heading"><h2>The Star Finale</h2><p>The last little secret.</p></div>
+ <div class="finale"><div class="finale-star">✦</div><div class="finale-letter"><h2>The 21st Promise</h2><p>[Write your personal letter here. This is a placeholder for your message.]</p><p style="text-align:right">With all my love,<br>[Your name]</p></div><div class="photo-placeholder">Your finale photograph<br><small>images/finale.jpg</small></div><button class="action" id="keepsake">♡ Keep as Keepsake</button><p class="hint" id="keepsakeNote"></p></div>
+ <div class="center"><button class="action secondary" id="backTreeFinal">← Back to the tree</button></div>
+</section>
+<div class="footnote">Made of winter light, little memories and a lot of care.</div>
+</main>
+<div class="modal-backdrop" id="quizModal" role="dialog" aria-modal="true" aria-labelledby="quizTitle"><div class="modal"><h3 id="quizTitle">A memory unlocks this door</h3><p id="quizQuestion"></p><input id="answerInput" type="text" autocomplete="off" placeholder="Your answer..." aria-label="Your answer"><p id="quizFeedback" aria-live="polite"></p><div class="modal-actions"><button class="action" id="submitAnswer">Try answer</button><button class="action secondary" id="closeQuiz">Not now</button></div><button class="action small" id="heartUnlock" hidden style="margin-top:15px">♥ Use a Heart to Unlock</button></div></div>
+<div class="modal-backdrop" id="rescueModal" role="dialog" aria-modal="true"><div class="modal"><h3>A little lifeline</h3><p>All ordinary tries are used. Enter the special rescue word to continue.</p><input id="rescueInput" type="text" placeholder="Rescue word..." autocomplete="off"><div class="modal-actions"><button class="action" id="rescueSubmit">Unlock</button><button class="action secondary" id="rescueCancel">Cancel</button></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+/* ==========================================================
+   EDITABLE CONTENT
+   Replace the bracketed placeholders when you're ready.
+   Answers are case-insensitive and ignore punctuation/spacing.
+   ========================================================== */
+const doors = [
+ {title:"The First Meeting",question:"Where was our very first date? (town or venue)",answer:"[FIRST DATE PLACE]",hint:"Think of the place where it all began.",attempts:0,unlocked:false},
+ {title:"The Road Trip",question:"What song played on repeat on our first road trip?",answer:"[ROAD TRIP SONG]",hint:"A song that travelled with us.",attempts:0,unlocked:false},
+ {title:"The Rainy Promise",question:"What did you make me promise that rainy evening?",answer:"[RAINY EVENING PROMISE]",hint:"Remember what we promised each other.",attempts:0,unlocked:false}
+];
+const rescueAnswer = "forever";
+const memories = Array.from({length:12},(_,i)=>({
+ title:`Memory ${String(i+1).padStart(2,"0")}`,
+ category:"A little memory",
+ story:"[Add your memory here later. Aim for a short personal story of around 80–100 words.]",
+ photo:`images/memory-${String(i+1).padStart(2,"0")}.jpg`,
+ audio:"" // Example: "audio/memory-song.mp3"
+}));
+const finale = {title:"The 21st Promise",letter:"[Write your personal letter here.]",signature:"[Your name]",photo:"images/finale.jpg"};
+/* ========================================================== */
+const $=id=>document.getElementById(id);
+const STORE="christmasSecretProgress_v1";
+let state={hearts:2,read:[],stage:"thresholds",doorTries:[0,0,0],keys:[false,false,false],keepsake:false};
+let activeDoor=0;
+function load(){try{const saved=JSON.parse(localStorage.getItem(STORE));if(saved){state={...state,...saved};}}catch(e){}}
+function save(){localStorage.setItem(STORE,JSON.stringify(state));}
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active");window.scrollTo({top:0,behavior:"smooth"});}
+function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2400);}
+function normalize(s){return s.toLowerCase().trim().replace(/[\s\p{P}\p{S}]/gu,"");}
+function renderDoors(){
+ $("doorGrid").innerHTML="";$("doorCaptions").innerHTML="";
+ doors.forEach((d,i)=>{
+  const hit=document.createElement("button");hit.type="button";hit.className="door-hit";hit.disabled=state.keys[i];hit.setAttribute("aria-label",`${d.title}${state.keys[i]?" — key found":" — tap to open"}`);hit.title=d.title;hit.addEventListener("click",()=>openQuiz(i));$("doorGrid").appendChild(hit);
+  const caption=document.createElement("div");caption.className="door-caption"+(state.keys[i]?" unlocked":"");caption.innerHTML=`<span class="door-name">${d.title}</span><span class="door-state">${state.keys[i]?"✦ KEY FOUND ✦":"TAP THE DOOR"}</span>`;$("doorCaptions").appendChild(caption);
+ });
+ $("heartCount").textContent=state.hearts?("♥ ".repeat(state.hearts).trim()):"None";$("keyCount").textContent=state.keys.filter(Boolean).length+" / 3";
+ $("keyTray").innerHTML=state.keys.map(k=>`<div class="key-slot ${k?"filled":""}">${k?"⚿":"♧"}</div>`).join("");
+ $("goVault").hidden=!state.keys.every(Boolean);
+}
+function openQuiz(i){activeDoor=i;$("quizTitle").textContent=doors[i].title;$("quizQuestion").textContent=doors[i].question;$("quizFeedback").textContent=doors[i].hint;$("answerInput").value="";$("heartUnlock").hidden=!(state.doorTries[i]>=3&&state.hearts>0);$("quizModal").classList.add("show");setTimeout(()=>$("answerInput").focus(),100);}
+function closeQuiz(){$("quizModal").classList.remove("show");}
+function unlockDoor(i){state.keys[i]=true;doors[i].unlocked=true;save();closeQuiz();renderDoors();toast("A key has joined your tray.");}
+$("submitAnswer").onclick=()=>{const d=doors[activeDoor],v=$("answerInput").value.trim();if(!v)return;$("quizFeedback").textContent="";if(normalize(v)===normalize(d.answer)||d.answer.startsWith("[")&&v.toLowerCase()==="placeholder"){unlockDoor(activeDoor);return;}state.doorTries[activeDoor]++;d.attempts=state.doorTries[activeDoor];save();const left=Math.max(0,3-state.doorTries[activeDoor]);$("quizFeedback").textContent=left?`Not quite. ${left} ${left===1?"try":"tries"} left. ${d.hint}`:"No ordinary tries left.";if(left===0){$("heartUnlock").hidden=state.hearts<=0;if(state.hearts<=0&&activeDoor===2){closeQuiz();$("rescueModal").classList.add("show");}}};
+$("answerInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("submitAnswer").click();});
+$("heartUnlock").onclick=()=>{if(state.hearts>0){state.hearts--;unlockDoor(activeDoor);}};
+$("closeQuiz").onclick=closeQuiz;
+$("rescueSubmit").onclick=()=>{if(normalize($("rescueInput").value)===normalize(rescueAnswer)){state.keys[2]=true;save();$("rescueModal").classList.remove("show");renderDoors();toast("Your lifeline opened the final door.");}else toast("That isn't the rescue word yet.");};
+$("rescueCancel").onclick=()=>$("rescueModal").classList.remove("show");
+$("goVault").onclick=()=>{show("vaultScreen");updateVault();};
+$("backDoors").onclick=()=>show("thresholds");
+function updateVault(){const n=state.keys.filter(Boolean).length;$("vaultHoles").innerHTML=state.keys.map(k=>`<div class="keyhole ${k?"filled":""}">${k?"⚿":"✧"}</div>`).join("");const date=new Date();const isChristmas=date.getMonth()===11&&date.getDate()===25;$("unlockVault").disabled=!state.keys.every(Boolean)||!isChristmas&&!debugMode;$("dateHint").textContent=debugMode?"Debug mode is ON — date restriction bypassed.":isChristmas?"The Christmas seal is ready.":"The seal opens on December 25.";if(n===3)$("vaultMessage").textContent="All three keys are in place. The winter seal is waiting.";}
+let debugMode=false; // Set true temporarily while testing, then set false before sharing.
+$("unlockVault").onclick=()=>{if(state.keys.every(Boolean)){state.stage="tree";save();show("treeScreen");renderTree();toast("The Christmas vault is open.");}};
+$("treeView").onclick=()=>{$("treePane").hidden=false;$("listPane").hidden=true;};
+$("listView").onclick=()=>{$("treePane").hidden=true;$("listPane").hidden=false;};
+function renderTree(){
+ document.querySelectorAll(".ornament").forEach(n=>n.remove());
+ const positions=[[50,13],[32,29],[67,31],[20,48],[49,47],[78,51],[33,64],[62,67],[15,73],[48,80],[82,77],[50,37]];
+ positions.forEach((p,i)=>{const b=document.createElement("button");b.className="ornament"+(state.read.includes(i)?" read":"");b.style.left=p[0]+"%";b.style.top=p[1]+"%";b.textContent=state.read.includes(i)?"✓":"";b.setAttribute("aria-label","Open "+memories[i].title);b.onclick=()=>openMemory(i);$("tree").appendChild(b);});
+ $("listPane").innerHTML="";memories.forEach((m,i)=>{const b=document.createElement("button");b.className="memory-item"+(state.read.includes(i)?" read":"");b.innerHTML=`<span class="dot">${state.read.includes(i)?"✓":i+1}</span><span>${m.title}</span>`;b.onclick=()=>openMemory(i);$("listPane").appendChild(b);});
+ $("readCount").textContent=state.read.length;$("finaleButton").hidden=state.read.length!==12;$("topper").style.opacity=state.read.length===12?"1":".55";$("treeCaption").textContent=state.read.length===12?"All twelve memories found. The star is ready.":"Choose an ornament to open a memory.";
+}
+function openMemory(i){const m=memories[i];$("memoryCategory").textContent=m.category;$("memoryTitle").textContent=m.title;$("memoryStory").textContent=m.story;$("memoryPhoto").innerHTML=`Your photograph will go here<br><small>${m.photo}</small>`;const audio=$("memoryAudio");audio.pause();audio.removeAttribute("src");if(m.audio){audio.src=m.audio;$("audioHint").hidden=true;}else{$("audioHint").hidden=false;}if(!state.read.includes(i))state.read.push(i);save();renderTree();show("memoryScreen");}
+$("backTree").onclick=()=>{show("treeScreen");renderTree();};
+$("finaleButton").onclick=()=>openFinale();
+$("topper").onclick=()=>{if(state.read.length===12)openFinale();else toast("Discover all twelve memories to light the star.");};
+function openFinale(){if(state.read.length!==12)return;$("finaleButton").hidden=false;show("finaleScreen");}
+$("backTreeFinal").onclick=()=>show("treeScreen");
+$("keepsake").onclick=()=>{state.keepsake=true;save();$("keepsakeNote").textContent="♡ Kept in this browser. Your memories remain here.";toast("Keepsake saved on this device.");};
+function makeSnow(){const host=$("snow");for(let i=0;i<38;i++){const f=document.createElement("span");f.className="flake";f.textContent=i%4===0?"✧":"•";f.style.left=Math.random()*100+"%";f.style.fontSize=(5+Math.random()*10)+"px";f.style.animationDuration=(9+Math.random()*15)+"s";f.style.animationDelay=(-Math.random()*20)+"s";f.style.setProperty("--drift",(Math.random()*120-60)+"px");host.appendChild(f);}}
+load();makeSnow();renderDoors();if(state.stage==="tree"){show("treeScreen");renderTree();}if(state.keepsake)$("keepsakeNote").textContent="♡ Kept in this browser.";
+</script>
+</body>
+</html>
